@@ -209,16 +209,22 @@ if (music) {
 
     music.volume = 0.5;
 
-    document.addEventListener("click", function startMusic() {
+    function playChristmasMusic() {
 
-        music.play()
-            .then(function () {
-                console.log("Christmas music started!");
-            })
-            .catch(function (error) {
-                console.log("Music error:", error);
-            });
+        music.play().then(function () {
+            console.log("Christmas music started!");
+        }).catch(function (error) {
+            console.log("Music playback failed:", error);
+        });
 
-    }, { once: true });
+    }
+
+    document.addEventListener("click", playChristmasMusic, {
+        once: true
+    });
+
+} else {
+
+    console.error("Audio element not found!");
 
 }
