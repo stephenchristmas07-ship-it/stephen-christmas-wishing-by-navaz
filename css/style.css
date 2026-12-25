@@ -1,0 +1,646 @@
+
+/* ================================
+   1. ROOT & RESET
+================================ */
+
+:root {
+    --bg: #071711;
+    --bg2: #10291f;
+    --gold: #e8c77b;
+    --gold-light: #fff0bd;
+    --red: #a52b35;
+    --white: #fffaf0;
+    --muted: #c7d1c8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ================================
+   2. SNOWFALL
+================================ */
+
+#snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: 0.8;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 10px white;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10vh) translateX(0);
+    }
+
+    100% {
+        transform: translateY(110vh) translateX(60px);
+    }
+}
+
+/* ================================
+   3. HERO SECTION
+================================ */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at center, rgba(24, 65, 46, 0.5), transparent 65%),
+        linear-gradient(180deg, #06130f, #10291f 75%, #071711);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(white 1px, transparent 1px);
+    background-size: 70px 70px;
+    opacity: 0.15;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    padding: 30px 20px;
+    animation: heroReveal 1.5s ease forwards;
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 10vw, 125px);
+    font-weight: 400;
+    color: var(--gold-light);
+    text-shadow: 0 0 30px rgba(232, 199, 123, 0.3);
+    line-height: 1.3;
+}
+
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 38px);
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+.description {
+    max-width: 500px;
+    margin: 25px auto 35px;
+    line-height: 2;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ================================
+   4. SURPRISE BUTTON
+================================ */
+
+#surprise-btn {
+    padding: 16px 32px;
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+    background: var(--gold);
+    color: #15251b;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+#surprise-btn:hover {
+    background: transparent;
+    color: var(--gold-light);
+    box-shadow: 0 0 30px rgba(232, 199, 123, 0.3);
+    transform: translateY(-5px);
+}
+
+/* ================================
+   5. FLYING SANTA
+================================ */
+
+.santa-container {
+    position: absolute;
+    top: 8%;
+    left: -300px;
+    z-index: 10;
+    animation: santaFly 18s linear infinite;
+    pointer-events: none;
+}
+
+.santa {
+    font-size: clamp(35px, 5vw, 65px);
+    white-space: nowrap;
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.3));
+    animation: santaFloat 2s ease-in-out infinite alternate;
+}
+
+@keyframes santaFly {
+    from {
+        left: -300px;
+    }
+
+    to {
+        left: 110%;
+    }
+}
+
+@keyframes santaFloat {
+    from {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    to {
+        transform: translateY(-15px) rotate(3deg);
+    }
+}
+
+/* ================================
+   6. CHRISTMAS TREE
+================================ */
+
+.christmas-tree {
+    position: absolute;
+    bottom: 35px;
+    right: 8%;
+    font-size: clamp(100px, 15vw, 190px);
+    filter: drop-shadow(0 0 30px rgba(40, 255, 120, 0.2));
+    animation: treeGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes treeGlow {
+    from {
+        filter: drop-shadow(0 0 10px rgba(40,255,120,0.1));
+    }
+
+    to {
+        filter: drop-shadow(0 0 35px rgba(40,255,120,0.5));
+    }
+}
+
+/* ================================
+   7. SCROLL INDICATOR
+================================ */
+
+.scroll-text {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+.scroll-text span {
+    display: block;
+    font-size: 22px;
+    margin-top: 8px;
+    animation: scrollDown 1.5s infinite;
+}
+
+@keyframes scrollDown {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+/* ================================
+   8. SURPRISE SECTION
+================================ */
+
+.surprise-section {
+    min-height: 75vh;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(180deg, #10291f, #0a1b14);
+}
+
+.surprise-section h2,
+.gallery-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: clamp(32px, 5vw, 55px);
+}
+
+.gift-box {
+    font-size: 100px;
+    margin: 40px 0 20px;
+    cursor: pointer;
+    transition: transform 0.5s;
+}
+
+.gift-box:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+#gift-message {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* ================================
+   9. GALLERY SECTION
+================================ */
+
+.gallery-section {
+    min-height: 60vh;
+    padding: 100px 20px;
+    text-align: center;
+    background: #071711;
+}
+
+.gallery {
+    max-width: 1000px;
+    margin: 50px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 1px solid rgba(232,199,123,0.3);
+    transition: 0.4s;
+}
+
+.gallery img:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* ================================
+   10. FINAL GREETING
+================================ */
+
+.final-section {
+    min-height: 90vh;
+    padding: 100px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        radial-gradient(circle, #19432f, #071711 75%);
+}
+
+.final-content h2 {
+    font-family: 'Great Vibes', cursive;
+    color: var(--gold-light);
+    font-size: clamp(65px, 10vw, 110px);
+    font-weight: 400;
+}
+
+.final-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 5vw, 42px);
+    margin: 15px 0 25px;
+}
+
+.final-content p {
+    color: var(--muted);
+    line-height: 2;
+}
+
+.heart {
+    font-size: 35px;
+    margin: 25px 0;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.final-content .with-love {
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+}
+
+.final-content h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    letter-spacing: 8px;
+    margin: 15px 0;
+}
+
+.final-content span {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* ================================
+   11. FOOTER
+================================ */
+
+footer {
+    background: #040e0a;
+    color: #84988a;
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* ================================
+   12. RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+
+    .christmas-tree {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 20px;
+        font-size: 100px;
+        opacity: 0.7;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery img {
+        height: 180px;
+    }
+
+    .santa-container {
+        top: 5%;
+    }
+
+    .eyebrow {
+        letter-spacing: 3px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery img {
+        height: 250px;
+    }
+
+    .hero-content {
+        padding-top: 80px;
+    }
+
+}
+
+
+/* ================================
+   9. PREMIUM FAMILY GALLERY
+================================ */
+
+.gallery-section {
+    min-height: 70vh;
+    padding: 120px 20px;
+    text-align: center;
+    background:
+        radial-gradient(circle at center, #153b2a, #071711 75%);
+}
+
+.gallery-section .eyebrow {
+    margin-bottom: 20px;
+}
+
+.gallery-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: clamp(35px, 5vw, 55px);
+    margin-bottom: 55px;
+}
+
+.gallery {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.gallery img {
+    width: min(100%, 380px);
+    height: 430px;
+    object-fit: cover;
+
+    padding: 10px;
+    background: linear-gradient(
+        135deg,
+        #f5df9c,
+        #99723b,
+        #f5df9c
+    );
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(232, 199, 123, 0.15);
+
+    transition: transform 0.5s ease,
+                box-shadow 0.5s ease;
+
+    animation: photoReveal 1.2s ease both;
+}
+
+.gallery img:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.gallery img:hover {
+    transform: translateY(-12px) scale(1.025);
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.6),
+        0 0 35px rgba(232, 199, 123, 0.35);
+}
+
+@keyframes photoReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .gallery {
+        gap: 25px;
+    }
+
+    .gallery img {
+        height: 350px;
+        max-width: 320px;
+    }
+
+}
+
+
+
+
+/* REAL SANTA + REINDEER + SLEIGH */
+
+.santa-container {
+    position: absolute;
+    top: 8%;
+    left: -350px;
+    width: 320px;
+    z-index: 150;
+    pointer-events: none;
+
+    animation: santaFly 16s linear infinite;
+}
+
+.santa {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+
+    filter: drop-shadow(0 0 15px #ffd98b);
+
+    animation: santaFloat 2s ease-in-out infinite alternate;
+}
+
+@keyframes santaFly {
+    0% {
+        left: -350px;
+        top: 8%;
+    }
+
+    25% {
+        top: 13%;
+    }
+
+    50% {
+        top: 5%;
+    }
+
+    75% {
+        top: 12%;
+    }
+
+    100% {
+        left: 110%;
+        top: 7%;
+    }
+}
+
+@keyframes santaFloat {
+    from {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    to {
+        transform: translateY(-12px) rotate(2deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .santa-container {
+        width: 200px;
+    }
+}
+
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 12px 20px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    background: #10291f;
+    color: var(--gold-light);
+    cursor: pointer;
+}
+
+.christmas-tree img {
+    width: 290px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(232, 199, 123, 0.6));
+}
